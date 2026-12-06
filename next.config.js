@@ -8,6 +8,8 @@ const nextConfig = {
     return [
       { source: '/veggie-siege', destination: '/veggie-siege/index.html' },
       { source: '/veggie-siege/privacy', destination: '/veggie-siege/privacy.html' },
+      { source: '/knotty-wool', destination: '/knotty-wool/index.html' },
+      { source: '/knotty-wool/privacy', destination: '/knotty-wool/privacy.html' },
       { source: '/thock-shop/privacy', destination: '/thock-shop/privacy.html' },
     ]
   },
