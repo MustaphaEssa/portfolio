@@ -13,6 +13,7 @@ const nextConfig = {
       { source: '/thock-shop/privacy', destination: '/thock-shop/privacy.html' },
       { source: '/vialora/privacy', destination: '/vialora/privacy.html' },
       { source: '/block-haven/privacy', destination: '/block-haven/privacy.html' },
+      { source: '/sensory-pop/privacy', destination: '/sensory-pop/privacy.html' },
       { source: '/auto-entrepreneur-algerie/privacy', destination: '/auto-entrepreneur-algerie/privacy.html' },
     ]
   },
