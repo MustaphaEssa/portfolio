@@ -12,6 +12,7 @@ const nextConfig = {
       { source: '/knotty-wool/privacy', destination: '/knotty-wool/privacy.html' },
       { source: '/thock-shop/privacy', destination: '/thock-shop/privacy.html' },
       { source: '/vialora/privacy', destination: '/vialora/privacy.html' },
+      { source: '/block-haven/privacy', destination: '/block-haven/privacy.html' },
     ]
   },
 }
