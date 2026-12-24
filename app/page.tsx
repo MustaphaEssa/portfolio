@@ -1,13 +1,31 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 const experiences = [
-  { title: 'Développeur Front-end', company: 'Aikini Web & Tech', start: 'Avr. 2022', end: "Aujourd'hui" },
+  { title: 'Développeur Front-end', company: 'Aikini Web & Tech', start: 'Avr. 2022', end: 'Juil. 2026' },
   { title: 'Développeur Front-end', company: 'Sahadina', start: 'Avr. 2013', end: 'Mars 2022' },
   { title: 'Intégrateur HTML', company: 'Anfa Communication', start: 'Janv. 2010', end: 'Juin 2013' },
   { title: 'Développeur Web', company: '212Communication', start: 'Sept. 2009', end: 'Déc. 2009' },
 ]
 
-const formation = { diploma: 'BTS / INTIC', start: 'Janv. 2008', end: 'Déc. 2009' }
+const formations = [
+  { diploma: 'BTS / INTIC (réseaux et maintenance)', start: 'Janv. 2008', end: 'Déc. 2009' },
+  { diploma: 'Baccalauréat Électrotechnique, Lycée technique Mohammed VI, Marrakech', start: '2007', end: '' },
+]
+
+const projects = [
+  {
+    title: 'Applications et jeux Android',
+    detail: 'Plusieurs applications et jeux publiés sur Google Play, développés en Flutter avec l’aide de l’IA.',
+  },
+  {
+    title: 'Site multilingue de livres du domaine public',
+    detail: 'Bibliothèque de livres gratuits en 7 langues, développée avec Next.js.',
+  },
+  {
+    title: 'Application SaaS pour opticiens',
+    detail: 'Logiciel de gestion multi-boutiques pour les magasins d’optique.',
+  },
+]
 
 type Skill = { name: string; detail?: string }
 type SkillGroup = { title: string; items: Skill[]; className: string }
@@ -31,6 +49,7 @@ const skillGroups: SkillGroup[] = [
       { name: 'Drupal', detail: 'theming, templates Twig' },
       { name: 'PrestaShop', detail: 'Smarty, thèmes, overrides front-end' },
       { name: 'Shopify', detail: 'Liquid, thèmes, sections dynamiques' },
+      { name: 'WordPress', detail: 'thèmes et personnalisation' },
     ],
   },
   {
@@ -48,7 +67,7 @@ const skillGroups: SkillGroup[] = [
       { name: 'Git, GitHub, GitLab', detail: 'versioning, collaboration' },
       { name: 'Webpack, Grunt, Vite, npm / Yarn', detail: 'bundling, dépendances' },
       { name: 'Chrome DevTools', detail: 'debugging, audit de performance' },
-      { name: "Outils d'IA", detail: "assistance au développement et à l'optimisation" },
+      { name: "Développement assisté par l'IA (Claude Code)", detail: 'sites et applications web et mobiles, dans tous les langages web' },
     ],
   },
 ]
@@ -84,7 +103,7 @@ export default function Home() {
             </h1>
             <p className="reveal mt-6 max-w-[38ch] text-lg leading-relaxed text-muted sm:text-xl" style={delay(2)}>
               J&apos;intègre des maquettes en interfaces rapides, accessibles et maintenables, sur Shopify, PrestaShop,
-              Drupal ou React.
+              Drupal ou React, et je livre vite grâce au développement assisté par l&apos;IA.
             </p>
             <div className="reveal mt-10 flex flex-wrap gap-3" style={delay(3)}>
               <a
@@ -93,6 +112,13 @@ export default function Home() {
               >
                 Voir mon parcours
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
+              </a>
+              <a
+                href="/cv-mustapha-essaadaoui.pdf"
+                download
+                className="inline-flex items-center whitespace-nowrap rounded-full border border-line px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/40 active:scale-[0.98]"
+              >
+                Télécharger mon CV
               </a>
               <a
                 href="#contact"
@@ -121,7 +147,7 @@ export default function Home() {
             Je transforme des maquettes UI/UX en interfaces fonctionnelles, avec une forte expérience des CMS et de
             l&apos;e-commerce.
           </p>
-          <div className="mt-10 grid gap-6 text-muted md:grid-cols-2 md:gap-12">
+          <div className="mt-10 grid gap-6 text-muted md:grid-cols-3 md:gap-12">
             <p className="max-w-[60ch] leading-relaxed">
               Drupal, PrestaShop, Shopify, WordPress : je livre une intégration front-end propre et maintenable, qui
               reste simple à faire évoluer après la mise en ligne.
@@ -129,6 +155,10 @@ export default function Home() {
             <p className="max-w-[60ch] leading-relaxed">
               Habitué à travailler avec des designers et des développeurs back-end, je porte une attention
               particulière à la performance, à l&apos;accessibilité et à la compatibilité entre navigateurs.
+            </p>
+            <p className="max-w-[60ch] leading-relaxed">
+              J&apos;utilise au quotidien le développement assisté par l&apos;IA (Claude Code) pour concevoir et livrer
+              rapidement des sites et des applications web et mobiles, dans le langage adapté à chaque projet.
             </p>
           </div>
         </div>
@@ -152,12 +182,16 @@ export default function Home() {
 
           <div id="formation" className="mt-16 scroll-mt-24">
             <h3 className="text-xl font-semibold tracking-tight text-fg">Formation</h3>
-            <div className="mt-4 grid gap-1 border-y border-line py-6 md:grid-cols-12 md:items-baseline md:gap-6">
-              <p className="font-mono text-xs tabular-nums text-muted md:col-span-3">
-                {formation.start} - {formation.end}
-              </p>
-              <p className="text-xl font-medium text-fg md:col-span-9">{formation.diploma}</p>
-            </div>
+            <ol className="mt-4 divide-y divide-line border-y border-line">
+              {formations.map((f) => (
+                <li key={f.diploma} className="grid gap-1 py-6 md:grid-cols-12 md:items-baseline md:gap-6">
+                  <p className="font-mono text-xs tabular-nums text-muted md:col-span-3">
+                    {f.end ? `${f.start} - ${f.end}` : f.start}
+                  </p>
+                  <p className="text-xl font-medium text-fg md:col-span-9">{f.diploma}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -181,6 +215,21 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Projets personnels */}
+      <section id="projects" className="scroll-mt-16 border-t border-line">
+        <div className={`${container} reveal-on-scroll py-20 md:py-28`}>
+          <h2 className={sectionTitle}>Projets personnels</h2>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {projects.map((p) => (
+              <li key={p.title} className="rounded-2xl border border-line p-6 sm:p-8">
+                <h3 className="text-lg font-semibold text-fg">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{p.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
